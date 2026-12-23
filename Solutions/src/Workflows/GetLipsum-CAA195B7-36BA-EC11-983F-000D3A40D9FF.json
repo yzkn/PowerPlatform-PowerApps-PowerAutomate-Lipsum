@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "4a589879-03a9-466b-9629-27b64ef7d0c0"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text_1": {
+                  "title": "what",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "whatを指定してください(paras/words/bytes/lists)",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "number": {
+                  "title": "amount",
+                  "type": "number",
+                  "x-ms-dynamically-added": true,
+                  "description": "amountを指定してください",
+                  "x-ms-content-hint": "NUMBER"
+                }
+              },
+              "required": [
+                "text_1",
+                "number"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "HTTP": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "95a5a2f5-1e2c-4423-87da-4a45b3a9dc8a"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://www.lipsum.com/feed/json?amount=@{triggerBody()['number']}&what=@{triggerBody()['text_1']}"
+          }
+        },
+        "JSON_の解析": {
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4ab5bfc6-494e-47fb-8659-462ce56b95a3"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('HTTP')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "feed": {
+                  "type": "object",
+                  "properties": {
+                    "lipsum": {
+                      "type": "string"
+                    },
+                    "generated": {
+                      "type": "string"
+                    },
+                    "donatelink": {
+                      "type": "string"
+                    },
+                    "creditlink": {
+                      "type": "string"
+                    },
+                    "creditname": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PowerApp_または_Flow_に応答する": {
+          "runAfter": {
+            "JSON_の解析": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5432449e-6d49-44ea-82b4-c340523e0605"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "lipsum": "@body('JSON_の解析')?['feed']?['lipsum']"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lipsum": {
+                  "title": "Lipsum",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
