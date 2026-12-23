@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>ya_kunado_2c8c1</Name>
+  <AppVersion>2022-04-12T22:06:02Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.22034.17.0</CreatedByClientVersion>
+  <MinClientVersion>3.22034.17.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","sienaVersion":"eadfe005-40a6-4c5a-8119-125672c2c307","deviceCapabilities":"","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","publisherVersion":"3.22034.17","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>rgba(54, 176, 75, 1)</BackgroundColor>
+  <DisplayName>Kunado</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher xsi:nil="true"></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"494f424c-b71f-4caa-9c93-8d9164dd4d58":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1534/1.0.1534.2605/logicflows/icon.png","dataSources":["GetLipsum"],"dependencies":[],"dependents":[],"parameterHints":{"workflowName":{"value":"66747498-754c-417e-a1fc-e99c80c5d436"},"workflowEntityId":{"value":"caa195b7-36ba-ec11-983f-000d3a40d9ff"}},"parameterHintsV2":{"workflowName":{"value":"66747498-754c-417e-a1fc-e99c80c5d436"},"workflowEntityId":{"value":"caa195b7-36ba-ec11-983f-000d3a40d9ff"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/ya_kunado_2c8c1_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/ya_kunado_2c8c1_DocumentUri.msapp</DocumentUri>
+</CanvasApp>
